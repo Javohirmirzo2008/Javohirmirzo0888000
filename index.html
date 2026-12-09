@@ -1,2 +1,620 @@
-<!doctype html>
-<html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./ghfd.html"><title>WhatsApp social links</title></head><body><a href="./ghfd.html">Open the social links page</a></body></html>
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Ijtimoiy Platformalarim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --dark: #0f172a;
+            --light: #f1f5f9;
+            --card-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .name {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .title {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .social-platform {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-platform:hover {
+            transform: translateY(-5px);
+            border-color: rgba(106, 17, 203, 0.5);
+            box-shadow: 0 10px 30px rgba(106, 17, 203, 0.2);
+        }
+
+        .platform-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .social-platform:hover .platform-logo {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .platform-info {
+            flex: 1;
+        }
+
+        .platform-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .platform-handle {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+
+
+        /* Platforma ranglari */
+        .facebook .platform-logo {
+            background: #1877F2;
+        }
+
+        .instagram .platform-logo {
+            background: linear-gradient(45deg, #405DE6, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+
+        .telegram .platform-logo {
+            background: #0088cc;
+        }
+        
+        .whatsapp .platform-logo {
+            background: #25D366;
+        }
+
+        .youtube .platform-logo {
+            background: #FF0000;
+        }
+
+        .linkedin .platform-logo {
+            background: #0077B5;
+        }
+
+        .twitter .platform-logo {
+            background: #1DA1F2;
+        }
+
+        .github .platform-logo {
+            background: #333;
+        }
+
+        .tiktok .platform-logo {
+            background: #000000;
+        }
+
+        .spotify .platform-logo {
+            background: #1DB954;
+        }
+
+        .pinterest .platform-logo {
+            background: #E60023;
+        }
+
+        .snapchat .platform-logo {
+            background: #FFFC00;
+            color: #000;
+        }
+
+        .discord .platform-logo {
+            background: #5865F2;
+        }
+
+        /* Platform details modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: modalSlide 0.3s ease;
+            border: 2px solid rgba(106, 17, 203, 0.3);
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 24px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .modal-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            flex-shrink: 0;
+        }
+
+        .modal-platform-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .modal-handle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+        }
+
+
+
+        .modal-description {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            border-left: 4px solid #6a11cb;
+        }
+
+        .visit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .visit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(106, 17, 203, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .last-updated {
+            background: rgba(106, 17, 203, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .name {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 20px;
+            }
+
+            .name {
+                font-size: 2rem;
+            }
+
+            .social-platform {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .platform-logo {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+
+
+
+            .modal-content {
+                padding: 25px;
+            }
+
+
+        }
+
+        /* Stats counter animation */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="name" id="userName">Javohirmirzo Homidjovov</h1>
+            <p class="title" id="userTitle">Dasturchi</p>
+        </div>
+
+        <div class="social-grid" id="socialGrid">
+            <!-- Social platforms will be loaded here -->
+        </div>
+
+        <div class="footer">
+            <p>Barcha ijtimoiy platformalarimga quyidagi havolalar orqali kirishingiz mumkin</p>
+            <div class="last-updated" id="lastUpdated">
+                Oxirgi yangilanish: <span id="currentDate"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Platform Details Modal -->
+    <div class="modal-overlay" id="platformModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+
+            <div class="modal-header">
+                <div class="modal-logo" id="modalLogo">
+                    <i class="fab fa-facebook-f" id="modalIcon"></i>
+                </div>
+                <div>
+                    <h2 class="modal-platform-name" id="modalPlatformName">Facebook</h2>
+                    <p class="modal-handle" id="modalHandle">@farhod.xolbekov</p>
+                </div>
+            </div>
+
+
+
+            <div class="modal-description" id="modalDescription">
+                <!-- Platform description will be loaded here -->
+            </div>
+
+            <a href="#" class="visit-btn" id="modalVisitBtn" target="_blank">
+                <i class="fas fa-external-link-alt"></i> Platformaga O'tish
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Platforma ma'lumotlari
+        const platforms = [
+            {
+                id: 1,
+                name: "Facebook",
+                icon: "fab fa-facebook-f",
+                handle: "@javohirmirzo",
+                url: "https://www.facebook.com/profile.php?id=61550821963283",
+                color: "#1877F2",
+                stats: {
+                    followers: "15.2K",
+                    posts: "542",
+                    engagement: "4.7%"
+                },
+                description: "Facebook sahifamda texnologiya, dasturlash va yangi g'oyalar haqida postlar joylayman. Har hafta yangi ma'lumotlar va foydali maslahatlar.",
+                followersLabel: "Obunachilar",
+                postsLabel: "Postlar"
+            },
+            {
+                id: 2,
+                name: "Instagram",
+                icon: "fab fa-instagram",
+                handle: "@khomidzhanov_08",
+                url: "https://www.instagram.com/khomidzhanov_08?bqrl=Zmthd200M3dzaDNj/",
+                color: "linear-gradient(45deg, #405DE6, #833AB4, #C13584, #E1306C)",
+                stats: {
+                    followers: "28.5K",
+                    posts: "324",
+                    engagement: "8.3%"
+                },
+                description: "Instagramda vizual kontentlar, reels videolar va storylar orqali kunlik faoliyatimni baham ko'raman. Dizayn va kreativlik ustida ishlayman.",
+                followersLabel: "Followers",
+                postsLabel: "Posts"
+            },
+            {
+                id: 3,
+                name: "Telegram",
+                icon: "fab fa-telegram",
+                handle: "@javohirmirzo0888",
+                url: "https://t.me/javohirmirzo0888",
+                color: "#0088cc",
+                stats: {
+                    followers: "12.1K",
+                    posts: "1,245",
+                    engagement: "12.5%"
+                },
+                description: "Telegram kanalimda texnik maqolalar, kod namunalari va dasturlash bo'yicha foydali resurslar tarqataman. Kuniga 2-3 ta yangilik.",
+                followersLabel: "A'zolar",
+                postsLabel: "Xabarlar"
+            },
+            {
+                id: 4,
+                name: "WhatsApp",
+                icon: "fab fa-whatsapp",
+                handle: "@Javohirmirzo Homidjonov",
+                url: "https://wa.me/996704888571?s=t",
+                color: "#25D366",
+                stats: {
+                    followers: "45.8K",
+                    posts: "189",
+                    engagement: "6.2%"
+                },
+                description: "WhatsApp orqali men bilan bog'lanishingiz va xabar yuborishingiz mumkin.",
+                followersLabel: "Subscribers",
+                postsLabel: "Videos"
+            }
+        ];
+
+        // DOM elementlari
+        const socialGrid = document.getElementById('socialGrid');
+        const platformModal = document.getElementById('platformModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalLogo = document.getElementById('modalLogo');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalPlatformName = document.getElementById('modalPlatformName');
+        const modalHandle = document.getElementById('modalHandle');
+        const modalFollowers = document.getElementById('modalFollowers');
+        const modalPosts = document.getElementById('modalPosts');
+        const modalEngagement = document.getElementById('modalEngagement');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalVisitBtn = document.getElementById('modalVisitBtn');
+        const currentDate = document.getElementById('currentDate');
+
+        // Joriy sanani ko'rsatish
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            currentDate.textContent = now.toLocaleDateString('uz-UZ', options);
+        }
+
+        // Platformalarni yuklash
+        function loadPlatforms() {
+            socialGrid.innerHTML = '';
+
+            platforms.forEach(platform => {
+                const platformElement = document.createElement('a');
+                platformElement.href = "#";
+                platformElement.className = `social-platform ${platform.name.toLowerCase()}`;
+                platformElement.dataset.id = platform.id;
+
+                platformElement.innerHTML = `
+                    <div class="platform-logo" style="background: ${platform.color}">
+                        <i class="${platform.icon}"></i>
+                    </div>
+                    <div class="platform-info">
+                        <h3 class="platform-name">${platform.name}</h3>
+                        <p class="platform-handle">${platform.handle}</p>
+
+                    </div>
+                `;
+
+                platformElement.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openPlatformModal(platform);
+                });
+
+                socialGrid.appendChild(platformElement);
+            });
+        }
+
+        // Platforma modalini ochish
+        function openPlatformModal(platform) {
+            // Modal ma'lumotlarini to'ldirish
+            modalLogo.style.background = platform.color;
+            modalIcon.className = platform.icon;
+            modalPlatformName.textContent = platform.name;
+            modalHandle.textContent = platform.handle;
+            modalDescription.textContent = platform.description;
+            modalVisitBtn.href = platform.url;
+
+            // Modalni ko'rsatish
+            platformModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+
+
+        // Modalni yopish
+        function closePlatformModal() {
+            platformModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Tugmalarga event listener qo'shish
+        closeModal.addEventListener('click', closePlatformModal);
+        platformModal.addEventListener('click', (e) => {
+            if (e.target === platformModal) {
+                closePlatformModal();
+            }
+        });
+
+        // Escape tugmasi bilan modalni yopish
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && platformModal.style.display === 'flex') {
+                closePlatformModal();
+            }
+        });
+
+
+
+        // Sahifani yuklash
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPlatforms();
+            updateCurrentDate();
+
+            // Har 5 daqiqada sanani yangilash
+            setInterval(updateCurrentDate, 300000);
+        });
+
+        // Tasodifiy rang generatsiyasi (qo'shimcha effekt)
+        function generateRandomColor() {
+            const colors = ['#6a11cb', '#2575fc', '#ff6b6b', '#1dd1a1', '#feca57', '#ff9ff3', '#54a0ff', '#5f27cd'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Platforma logolariga tasodifiy hover effekti
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('.platform-logo')) {
+                const logo = e.target.closest('.platform-logo');
+                if (Math.random() > 0.7) {
+                    logo.style.boxShadow = `0 0 20px ${generateRandomColor()}`;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
+
